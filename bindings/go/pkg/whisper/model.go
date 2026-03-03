@@ -94,7 +94,10 @@ func (model *model) NewContext() (Context, error) {
 	params.SetPrintRealtime(false)
 	params.SetPrintTimestamps(false)
 	params.SetThreads(runtime.NumCPU())
-	params.SetNoContext(true)
+	// SetNoContext(true) removed: the default (false) matches Python whisper's
+	// condition_on_previous_text=True, which carries decoded text from each
+	// 30-second window into the next. Critical for quality on multi-window
+	// audio (anything >30s) — especially mixed-language speech.
 
 	// Return new context
 	return newContext(model, params)
