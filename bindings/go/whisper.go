@@ -9,8 +9,8 @@ import (
 // CGO
 
 /*
-#cgo LDFLAGS: -lwhisper -lggml -lggml-base -lggml-cpu -lggml-blas -lopenblas -lm -lstdc++
-#cgo linux LDFLAGS: -fopenmp
+#cgo LDFLAGS: -lwhisper -lggml -lggml-base -lggml-cpu -lggml-blas -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -lm -lstdc++
+#cgo linux LDFLAGS: -fopenmp -Wl,-rpath,/opt/intel/oneapi/mkl/latest/lib/intel64
 #cgo darwin LDFLAGS: -lggml-metal -lggml-blas
 #cgo darwin LDFLAGS: -framework Accelerate -framework Metal -framework Foundation -framework CoreGraphics
 #include <whisper.h>
