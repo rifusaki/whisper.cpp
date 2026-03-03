@@ -9,7 +9,7 @@ import (
 // CGO
 
 /*
-#cgo LDFLAGS: -lwhisper -lggml -lggml-base -lggml-cpu -lm -lstdc++
+#cgo LDFLAGS: -lwhisper -lggml -lggml-base -lggml-cpu -lggml-blas -lopenblas -lm -lstdc++
 #cgo linux LDFLAGS: -fopenmp
 #cgo darwin LDFLAGS: -lggml-metal -lggml-blas
 #cgo darwin LDFLAGS: -framework Accelerate -framework Metal -framework Foundation -framework CoreGraphics
